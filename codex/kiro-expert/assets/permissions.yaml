@@ -1,0 +1,40 @@
+rules:
+  - capability: shell
+    match: ["git *", "npm *", "npx *"]
+    effect: allow
+
+  # Allow npm commands except npm publish
+  - capability: shell
+    effect: allow
+    match:
+      - "npm *"
+    exclude:
+      - "npm publish*"
+
+  - capability: shell
+    match: ["rm -rf *", "sudo *", "run0 *"]
+    effect: deny
+
+  - capability: fs_read
+    effect: allow
+
+  # Deny reads to secrets at any depth
+  - capability: fs_read
+    effect: deny
+    match:
+      - "**/.env"
+      - "**/.env.*"
+      - "secrets/**"
+      - "**/*.pem"
+
+  - capability: fs_write
+    match: ["src/**", "tests/**"]
+    effect: allow
+
+  - capability: fs_write
+    match: ["*.env", "*.pem", "*.key"]
+    effect: deny
+
+  - capability: mcp
+    match: ["my-server/*"]
+    effect: allow

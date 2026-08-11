@@ -1,0 +1,21 @@
+{
+  "name": "my-agent",
+  "description": "A custom agent for my workflow",
+  "tools": ["read", "write", "shell"],
+  "excludedTools": ["knowledge"],
+  "includeMcpJson": true,
+  "includePowers": false,
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://./ARCHITECTURE.md",
+    "skill://backend-patterns"
+  ],
+  "permissions": {
+    "rules": [
+      { "capability": "shell", "match": ["npm *", "git *"], "effect": "allow" }
+    ]
+  },
+  "prompt": "You are a helpful coding assistant",
+  "model": "claude-sonnet-5",
+  "welcomeMessage": "Ready to help. What are you working on?"
+}
